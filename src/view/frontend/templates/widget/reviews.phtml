@@ -2,28 +2,62 @@
 
 declare(strict_types=1);
 
-use Hyva\Theme\Model\ViewModelRegistry;
-use Hyva\Theme\ViewModel\Slider;
-use Infrangible\ETrusted\Block\Widget\Reviews;
-use Magento\Framework\View\TemplateEngine\Php;
-
 /**
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
-/** @var Php $this */
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Infrangible\ETrusted\Block\Widget\Reviews;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
 /** @var Reviews $block */
 /** @var ViewModelRegistry $viewModels */
 
-$sliderViewModel = $viewModels->require(Slider::class);
-$itemsTemplate = 'Infrangible_ETrustedHyva::widget/reviews/item.phtml';
-$slider = $sliderViewModel->getSliderForItems($itemsTemplate, $block->getReviews());
-$slider->setData('max_visible', 1);
-$slider->setData('maybe_purged_tailwind_slide_item_classes', 'py-1 md:w-full lg:w-full xl:w-full');
+/** @var HeroiconsOutline $icons */
+$icons = $viewModels->require(HeroiconsOutline::class);
+$reviews = $block->getReviews();
 ?>
-
-<div class="etrusted-reviews">
-    <?= $slider->toHtml(); ?>
+<div class="etrusted-reviews" x-data="etrustedReviews">
+    <div class="etrusted-reviews-track" x-ref="track" tabindex="0" role="region"
+         aria-label="<?= $escaper->escapeHtmlAttr(__('Trusted Shops')) ?>">
+        <?php foreach ($reviews as $review): ?>
+            <?= /* @noEscape */ $block->getItemHtml($review) ?>
+        <?php endforeach; ?>
+    </div>
+    <?php if (count($reviews) > 1): ?>
+        <div class="etrusted-reviews-buttons">
+            <button type="button" @click="previous" aria-label="<?= $escaper->escapeHtmlAttr(__('Previous')) ?>">
+                <?= /* @noEscape */ $icons->chevronLeftHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+            </button>
+            <button type="button" @click="next" aria-label="<?= $escaper->escapeHtmlAttr(__('Next')) ?>">
+                <?= /* @noEscape */ $icons->chevronRightHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+            </button>
+        </div>
+    <?php endif; ?>
 </div>
+<script>
+    window.addEventListener('alpine:init', () => Alpine.data('etrustedReviews', () => ({
+        previous() {
+            this.scroll(-1);
+        },
+        next() {
+            this.scroll(1);
+        },
+        scroll(direction) {
+            const track = this.$refs.track;
+            const count = track.children.length;
+            const current = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+            const target = track.children[(current + direction + count) % count];
+
+            <?php /* relative to the current position, so it also works in right-to-left stores */ ?>
+            track.scrollBy({left: target.getBoundingClientRect().left - track.getBoundingClientRect().left});
+        }
+    })), {once: true});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

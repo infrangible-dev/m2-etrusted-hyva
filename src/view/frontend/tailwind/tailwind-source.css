@@ -1,6 +1,6 @@
 /**
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
@@ -9,55 +9,98 @@
     text-align: center;
 }
 
-.etrusted-rating-summary h3.etrusted-rating-summary-label {
+.etrusted-rating-summary-label {
     display: inline-block;
-    margin: 10px 0;
     font-size: 1.1em;
+    margin: 10px 0;
 }
 
-.etrusted-rating-summary h3.etrusted-rating-summary-label span.etrusted-rating-summary-count {
-    font-size: .6em;
+.etrusted-rating-summary-count {
+    font-size: 0.75em;
 }
 
-.etrusted-rating-summary .etrusted-rating-summary-detail {
-    margin: 0 0 10px;
+.etrusted-rating-summary-detail {
     background-color: #cb0b0f;
-    color: #fff;
-    padding: .5em 1em;
-    text-align: center;
     border-radius: 10px;
     box-shadow: 5px 5px 5px #ccc;
+    color: #fff;
+    margin: 0 0 10px;
+    padding: 0.5em 1em;
 }
 
-.etrusted-rating-summary .etrusted-rating-summary-detail .etrusted-rating-summary-value {
+.etrusted-rating-summary-value {
     display: block;
     font-size: 2em;
     font-weight: 700;
 }
 
-.etrusted-rating-summary .etrusted-rating-summary-detail .etrusted-rating-summary-value-label {
+.etrusted-rating-summary-value-label {
     display: block;
 }
 
-.etrusted-reviews section[aria-roledescription="Carousel"] {
-    margin: 0;
+.etrusted-reviews-track {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 }
 
-.etrusted-reviews .etrusted-review .etrusted-review-details {
-    float: left;
-    max-width: 85%;
+.etrusted-review {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    scroll-snap-align: start;
 }
 
-.etrusted-reviews .etrusted-review .etrusted-review-details .etrusted-review-title {
+.etrusted-review-rating {
+    color: #cbd5e0;
+    display: inline-block;
+    font-size: 1.5rem;
+    line-height: 1;
+    position: relative;
+    white-space: nowrap;
+}
+
+.etrusted-review-rating span {
+    color: #ffdc0f;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+.etrusted-review-title {
     color: #cb0b0f;
     font-weight: bold;
 }
 
-.etrusted-reviews .etrusted-review .etrusted-review-details .etrusted-review-date {
-    font-size: .75em;
+.etrusted-review-date {
+    font-size: 0.75em;
     margin-bottom: 10px;
 }
 
-.etrusted-reviews .etrusted-review .etrusted-review-icon {
-    float: right;
+.etrusted-review-icon {
+    flex-shrink: 0;
+    height: 64px;
+    width: auto;
+}
+
+.etrusted-reviews-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+[dir="rtl"] .etrusted-reviews-buttons svg {
+    transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .etrusted-reviews-track {
+        scroll-behavior: smooth;
+    }
 }
